@@ -5,11 +5,12 @@
 import { useMemo, useState } from 'react';
 import { useHabits } from '../hooks.js';
 import { addDays, formatLongDate } from '../lib/dates.js';
-import { activeHabits, describeProgress, isDoneOn, isScheduledOn, STARTERS, describeSchedule, describeTarget } from '../lib/habits.js';
+import { activeHabits, describeProgress, isDoneOn, isScheduledOn } from '../lib/habits.js';
 import { computeStats } from '../lib/streaks.js';
 import { computeProgress } from '../lib/gamify.js';
 import HabitTile from '../components/HabitTile.jsx';
 import EntryDialog from '../components/EntryDialog.jsx';
+import StarterList from '../components/StarterList.jsx';
 import { useToast } from '../components/Toast.jsx';
 
 export default function Today({ today }) {
@@ -18,6 +19,8 @@ export default function Today({ today }) {
   const [offset, setOffset] = useState(0); // 0 = today, -1 = yesterday
   const [editing, setEditing] = useState(null);
   const date = addDays(today, offset);
+  // First-run setup stays open until the user is done picking starters.
+  const [setup, setSetup] = useState(() => store.habits.every((h) => h.archived));
   const { weekStart, gamification } = store.settings;
 
   const habits = useMemo(() => activeHabits(store.habits), [store.habits]);
@@ -50,26 +53,22 @@ export default function Today({ today }) {
     toast(`${h.name} saved for ${offset ? 'yesterday' : 'today'}.`, { label: 'Undo', onClick: () => store.restore(prev) });
   };
 
-  const addStarter = async (s) => {
-    await store.add({ icon: '', unit: '', target: 1, reminder: '', ...s });
-    toast(`Added “${s.name}”.`);
-  };
-
-  if (habits.length === 0) {
+  if (setup || habits.length === 0) {
     return (
       <section aria-labelledby="welcome-h">
         <h1 id="welcome-h">Stack good days</h1>
         <p>Daystack makes habits stick with <strong>one-tap logging</strong>, streaks with freeze days, and a year of progress at a glance.</p>
         <p>Pick a starter habit (you can edit it later) or create your own.</p>
-        <ul className="starter-list">
-          {STARTERS.map((s) => (
-            <li key={s.name}>
-              <span><span aria-hidden="true">{s.icon} </span><strong>{s.name}</strong> <span className="muted">· {describeTarget(s)} · {describeSchedule(s.schedule)}</span></span>
-              <button type="button" className="btn btn-small" onClick={() => addStarter(s)} aria-label={`Add ${s.name}`}>+ Add</button>
-            </li>
-          ))}
-        </ul>
-        <p><a className="btn btn-primary" href="#/new">Create your own habit</a></p>
+        <StarterList />
+        <div className="btn-row">
+          {habits.length > 0 && (
+            <button type="button" className="btn btn-primary" onClick={() => setSetup(false)}>
+              Start tracking ({habits.length} habit{habits.length === 1 ? '' : 's'}) →
+            </button>
+          )}
+          <a className={habits.length ? 'btn' : 'btn btn-primary'} href="#/new">Create your own habit</a>
+        </div>
+        <p className="hint">More ideas are always available under Habits.</p>
       </section>
     );
   }

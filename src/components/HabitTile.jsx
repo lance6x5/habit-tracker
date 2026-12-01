@@ -29,7 +29,6 @@ export default function HabitTile({ habit, date, stats, onTap, onDetails }) {
   const openDetails = () => {
     clear();
     suppressClick.current = true;
-    try { navigator.vibrate?.(10); } catch { /* not supported */ }
     onDetails();
   };
 

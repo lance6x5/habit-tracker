@@ -194,6 +194,8 @@ details > summary { cursor: pointer; font-weight: 600; min-height: 44px; display
   padding: 0.55rem 0.75rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
 }
 
+.added { font-weight: 700; color: var(--done-text); font-size: 0.9rem; padding: 0 0.5rem; }
+
 /* ---------- Habit list / detail ---------- */
 .habit-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
 .habit-row {

@@ -4,6 +4,7 @@
 import { useHabits } from '../hooks.js';
 import { activeHabits, describeSchedule, describeTarget } from '../lib/habits.js';
 import { computeStats } from '../lib/streaks.js';
+import StarterList from '../components/StarterList.jsx';
 
 function Row({ habit, stats, index, count, onMove }) {
   return (
@@ -50,6 +51,10 @@ export default function Habits({ today }) {
           ))}
         </ul>
       )}
+      <details className="group">
+        <summary>Starter ideas</summary>
+        <StarterList />
+      </details>
       {archived.length > 0 && (
         <section aria-labelledby="arch-h" className="group">
           <h2 id="arch-h">Archived <span className="count">({archived.length})</span></h2>
