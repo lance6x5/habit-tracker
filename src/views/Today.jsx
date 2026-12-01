@@ -24,7 +24,8 @@ export default function Today({ today }) {
   const { weekStart, gamification } = store.settings;
 
   const habits = useMemo(() => activeHabits(store.habits), [store.habits]);
-  const visible = habits.filter((h) => (h.createdAt <= date || Object.keys(h.log).some((d) => d <= date)) || offset === 0);
+  // Every active habit can be logged for yesterday too (even one created today: you may have done it already).
+  const visible = habits;
   const planned = visible.filter((h) => isScheduledOn(h, date));
   const unplanned = visible.filter((h) => !isScheduledOn(h, date));
   const statsById = useMemo(
