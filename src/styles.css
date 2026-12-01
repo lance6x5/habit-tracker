@@ -239,8 +239,9 @@ details > summary { cursor: pointer; font-weight: 600; min-height: 44px; display
   background: repeating-linear-gradient(135deg, var(--heat-frozen) 0 2px, transparent 2px 4px);
 }
 .hm-rest { box-shadow: inset 0 0 0 1px var(--heat-rest); background: radial-gradient(circle, var(--heat-rest) 1.2px, transparent 1.6px); }
-.hm-before, .hm-future, .hm-out { background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--heat-rest) 45%, transparent); }
-.hm-out { box-shadow: none; }
+/* Days outside the habit's life: a faint filled tile with no outline, so they never look like "missed". */
+.hm-before, .hm-future { background: var(--surface-2); box-shadow: none; }
+.hm-out { background: transparent; box-shadow: none; }
 .hm-today { outline: 2px solid var(--text); outline-offset: 1px; }
 .hm-selectable { cursor: pointer; }
 .hm-cell:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-radius: 3px; z-index: 1; }

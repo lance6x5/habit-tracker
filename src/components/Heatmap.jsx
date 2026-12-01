@@ -19,7 +19,8 @@ const LEGEND = [
   { state: 'partial', fill: 0.5, text: 'Partly done' },
   { state: 'done', fill: 1, text: 'Done' },
   { state: 'frozen', fill: 0, text: 'Freeze day' },
-  { state: 'rest', fill: 0, text: 'Not planned' }
+  { state: 'rest', fill: 0, text: 'Not planned' },
+  { state: 'before', fill: 0, text: 'Before start' }
 ];
 
 export default function Heatmap({ start, end, today, weekStart = 1, cellInfo, onSelect, label, legend = LEGEND, id }) {
