@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to Daystack are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-11-27
+
+### Added
+- Daystack branding: original logo (stack-of-days mark with a checked-off top tile, plus wordmark that adapts to dark mode), dusk-plum/violet/mint palette for light and dark mode, PNG and SVG PWA icons (192, 512, maskable).
+- Yes/no, count and timed habits with daily, specific-weekday and "N times per week" schedules.
+- One-tap Today board with big tiles; long-press (or ⋯ / right-click) for exact counts, minutes and notes; undo; a Yesterday switch to catch up.
+- Streaks with freeze days (earn 1 per 7 in a row, bank up to 3, applied automatically), best streak, completion rates and total check-ins.
+- Accessible year heatmaps per habit and for all habits (keyboard-navigable grid, text labels on hover/focus, shape-based marks and a legend).
+- Weekly review ("you kept 5 of 7") for this week or any past week.
+- Optional XP, levels and badges, with a switch to turn them off.
+- Reminder times with honest in-app notifications and best-effort Periodic Background Sync, plus `.ics` calendar export with RRULE per habit.
+- JSON export/import, CSV export and "Reset all data" with confirmation; settings for week start (Monday/Sunday).
+- In-app feedback: "Report a bug" and "Request a feature" links in the footer open a pre-filled GitHub issue (app version and browser only, no habit data) in a new tab; GitHub issue forms and CONTRIBUTING.md triage flow.
+- Anonymous visit counter in the footer via the open-source Abacus service (one count per browser session, skipped on localhost and with Do Not Track / Global Privacy Control, never cached by the service worker), a Content-Security-Policy, and a "Privacy & analytics" README section.
+- "Install app" button in the header, shown only when the browser can install the app and it isn't installed yet (Add to Home Screen steps on iPhone/iPad).
+- LICENSE.md (PolyForm Noncommercial 1.0.0), Silverlight DevTech studio credit and "More apps" link in the footer, trademark note.
+- Unit tests for due logic, streak and freeze maths (including DST changes and time-zone shifts), completion rates, weekly review, gamification, `.ics`, backup/CSV, reminders, feedback URLs and the visit counter.
+
+[Unreleased]: https://github.com/lance6x5/habit-tracker/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/lance6x5/habit-tracker/releases/tag/v1.0.0

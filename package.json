@@ -1,0 +1,25 @@
+{
+  "name": "habit-tracker",
+  "private": true,
+  "version": "1.0.0",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "author": "Silverlight DevTech",
+  "type": "module",
+  "description": "Daystack: one-tap habit and streak tracker with freeze days, year heatmaps and calendar reminders. 100% client-side.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.5.0",
+    "vite": "^6.3.5",
+    "vite-plugin-pwa": "^1.0.0",
+    "vitest": "^3.2.0"
+  }
+}
