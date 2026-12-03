@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-02
+
+### Security
+
+- Closed GHSA-g3hv-75wg-m249 in the development-only `minimatch` dependency (vulnerable >=7.0.0 <11.0.1), which arrives through `vite-plugin-pwa` → `workbox-build` → `glob`. An npm `overrides` entry moves `workbox-build`'s `glob` from 11.1.0 to 14.0.7, which depends on the patched `minimatch` 11 line (11.0.10). This also clears the `glob` advisory GHSA-3g3m-2fjr-6pw4 (vulnerable 9.0.0–13.0.6). Forcing `minimatch` 11 under `glob` 11 was tried and rejected because it silently emptied the service worker precache. Build and test tooling only; nothing in the shipped app changes, and `npm audit` now reports 0 vulnerabilities.
+
 ## [1.0.0] - 2026-11-27
 
 ### Added
@@ -25,5 +31,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - LICENSE.md (PolyForm Noncommercial 1.0.0), Silverlight DevTech studio credit and "More apps" link in the footer, trademark note.
 - Unit tests for due logic, streak and freeze maths (including DST changes and time-zone shifts), completion rates, weekly review, gamification, `.ics`, backup/CSV, reminders, feedback URLs and the visit counter.
 
-[Unreleased]: https://github.com/lance6x5/habit-tracker/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/lance6x5/habit-tracker/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/lance6x5/habit-tracker/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/lance6x5/habit-tracker/releases/tag/v1.0.0

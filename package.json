@@ -1,7 +1,7 @@
 {
   "name": "habit-tracker",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "PolyForm-Noncommercial-1.0.0",
   "author": "Silverlight DevTech",
   "type": "module",
@@ -21,5 +21,10 @@
     "vite": "^7.0.0",
     "vite-plugin-pwa": "^1.0.1",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "^14.0.7"
+    }
   }
 }
