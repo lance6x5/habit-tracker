@@ -248,3 +248,33 @@ export function reviewWeek(habits, ws, today, { weekStart = 1 } = {}) {
     daysLeft: ws <= today && today <= end ? diffDays(today, end) : 0
   };
 }
+
+/**
+ * Stacked days: the run of calendar days on which every planned habit was
+ * done (the "perfect day" streak across all active habits).
+ * - Days with nothing planned neither extend nor break the stack.
+ * - Today only counts once it is complete, and never breaks the stack.
+ * - Weekly habits only count on the days they were done (see overallDay).
+ */
+export function stackedDays(habits, today) {
+  const active = activeHabits(habits);
+  const now = overallDay(active, today, today);
+  const result = { current: 0, best: 0, todayDue: now.due, todayDone: now.done, todayStacked: now.due > 0 && now.done >= now.due };
+  if (active.length === 0) return result;
+  let start = today;
+  for (const h of active) {
+    const s = startDay(h, today);
+    if (s < start) start = s;
+  }
+  for (const d of eachDay(start, today)) {
+    const { due, done } = overallDay(active, d, today);
+    if (due === 0) continue;
+    if (done >= due) {
+      result.current++;
+      if (result.current > result.best) result.best = result.current;
+    } else if (d !== today) {
+      result.current = 0;
+    }
+  }
+  return result;
+}

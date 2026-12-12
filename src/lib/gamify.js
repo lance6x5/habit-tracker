@@ -24,15 +24,16 @@ export function levelFor(xp) {
   return { level, xp, floor, next, progress: (xp - floor) / (next - floor) };
 }
 
+/** Badge icons are names from components/Icon.jsx. */
 export const BADGES = [
-  { id: 'first', icon: '🌱', name: 'First step', desc: 'Log your first habit.' },
-  { id: 'streak7', icon: '🔥', name: 'One week strong', desc: 'Reach a 7-day (or 7-week) streak.' },
-  { id: 'streak30', icon: '🏔️', name: 'Thirty-day climb', desc: 'Reach a 30-day streak.' },
-  { id: 'streak100', icon: '💯', name: 'Century streak', desc: 'Reach a 100-day streak.' },
-  { id: 'checkins100', icon: '🧱', name: 'Hundred bricks', desc: 'Complete 100 check-ins in total.' },
-  { id: 'perfect', icon: '⭐', name: 'Perfect week', desc: 'Keep every planned check-in for a whole week.' },
-  { id: 'freeze', icon: '❄️', name: 'Saved by the frost', desc: 'Have a freeze day protect a streak.' },
-  { id: 'variety', icon: '🎨', name: 'Well rounded', desc: 'Track 3 or more habits at once.' }
+  { id: 'first', icon: 'sprout', name: 'First step', desc: 'Log your first habit.' },
+  { id: 'streak7', icon: 'stack', name: 'One week strong', desc: 'Reach a 7-day (or 7-week) streak.' },
+  { id: 'streak30', icon: 'mountain', name: 'Thirty-day climb', desc: 'Reach a 30-day streak.' },
+  { id: 'streak100', icon: 'century', name: 'Century streak', desc: 'Reach a 100-day streak.' },
+  { id: 'checkins100', icon: 'bricks', name: 'Hundred bricks', desc: 'Complete 100 check-ins in total.' },
+  { id: 'perfect', icon: 'star', name: 'Perfect week', desc: 'Keep every planned check-in for a whole week.' },
+  { id: 'freeze', icon: 'freeze', name: 'Saved by the frost', desc: 'Have a freeze day protect a streak.' },
+  { id: 'variety', icon: 'circles', name: 'Well rounded', desc: 'Track 3 or more habits at once.' }
 ];
 
 /** Compute XP, level and earned badges for all habits. */

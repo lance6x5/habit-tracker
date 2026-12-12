@@ -13,6 +13,7 @@ import HabitDetail from './views/HabitDetail.jsx';
 import Review from './views/Review.jsx';
 import Stats from './views/Stats.jsx';
 import Settings from './views/Settings.jsx';
+import Icon from './components/Icon.jsx';
 
 /* global __APP_VERSION__ */
 // Injected at build time by vite.config.js (define).
@@ -23,11 +24,11 @@ const bugUrl = buildIssueUrl('bug', { version: APP_VERSION, userAgent: UA });
 const featureUrl = buildIssueUrl('feature', { version: APP_VERSION });
 
 const NAV = [
-  { path: '', label: 'Today' },
-  { path: 'habits', label: 'Habits' },
-  { path: 'review', label: 'Review' },
-  { path: 'stats', label: 'Stats' },
-  { path: 'settings', label: 'Settings' }
+  { path: '', label: 'Today', icon: 'today' },
+  { path: 'habits', label: 'Habits', icon: 'habits' },
+  { path: 'review', label: 'Review', icon: 'review' },
+  { path: 'stats', label: 'Stats', icon: 'stats' },
+  { path: 'settings', label: 'Settings', icon: 'settings' }
 ];
 
 function View({ parts, today }) {
@@ -44,8 +45,8 @@ function View({ parts, today }) {
     default:
       return (
         <section>
-          <h1>Page not found</h1>
-          <p><a href="#/">Back to Today</a></p>
+          <h1 className="tape tape-pink">Page not found</h1>
+          <p>That page isn’t in this zine. <a href="#/">Back to Today</a></p>
         </section>
       );
   }
@@ -85,9 +86,9 @@ export default function App() {
       </a>
       <header className="app-header">
         <a className="brand" href="#/">
-          <img src="icon.svg" alt="" width="36" height="36" />
+          <img src="icon.svg" alt="" width="40" height="40" />
           <span className="brand-text">
-            <span className="brand-name">Day<span className="brand-accent">stack</span></span>
+            <span className="brand-name">Daystack</span>
             <span className="brand-tagline">Stack good days</span>
           </span>
         </a>
@@ -96,7 +97,8 @@ export default function App() {
             {NAV.map((n) => (
               <li key={n.path}>
                 <a href={`#/${n.path}`} aria-current={active === n.path ? 'page' : undefined}>
-                  {n.label}
+                  <Icon name={n.icon} size={22} />
+                  <span>{n.label}</span>
                 </a>
               </li>
             ))}
@@ -110,32 +112,27 @@ export default function App() {
             <button type="button" className="btn btn-small" onClick={store.clearError}>Dismiss</button>
           </div>
         )}
-        {store.loaded ? <View parts={parts} today={today} /> : <p aria-busy="true">Loading…</p>}
+        {store.loaded ? <View parts={parts} today={today} /> : <p className="loading" aria-busy="true">Loading your habits…</p>}
       </main>
       <footer className="app-footer">
-        <p>Your habit data stays in this browser; the only outside request is an anonymous visit count. Use Settings → Export to back it up.</p>
-        <p>
-          Daystack <span className="version">v{APP_VERSION}</span> ·{' '}
-          <a href="https://github.com/lance6x5/habit-tracker/blob/main/CHANGELOG.md">Changelog</a>
-        </p>
-        <p className="visits" aria-live="polite" hidden={visits === null}>
-          {visits !== null ? formatVisits(visits) : ''}
+        <p className="footer-privacy">
+          Your habit data stays in this browser; the only outside request is an anonymous visit count. Back it up from Settings → Export.
         </p>
         <nav className="feedback" aria-labelledby="feedback-heading">
           <h2 id="feedback-heading" className="feedback-heading">Feedback</h2>
           <ul className="feedback-actions">
             <li>
-              <a className="btn btn-small" href={bugUrl} target="_blank" rel="noopener noreferrer">
+              <a href={bugUrl} target="_blank" rel="noopener noreferrer">
                 Report a bug<span className="visually-hidden"> (opens GitHub in a new tab)</span>
               </a>
             </li>
             <li>
-              <a className="btn btn-small" href={featureUrl} target="_blank" rel="noopener noreferrer">
+              <a href={featureUrl} target="_blank" rel="noopener noreferrer">
                 Request a feature<span className="visually-hidden"> (opens GitHub in a new tab)</span>
               </a>
             </li>
           </ul>
-          <p className="feedback-note">Opens GitHub — a free GitHub account is required. Don't include personal data.</p>
+          <p className="feedback-note">Opens GitHub (a free account is needed). Please don’t include personal data.</p>
         </nav>
         <p className="studio-credit">
           <img src="silverlight-mark.svg" alt="" width="16" height="16" />
@@ -146,6 +143,13 @@ export default function App() {
           <a href="https://github.com/lance6x5/habit-tracker/blob/main/LICENSE.md">Noncommercial license</a>
           <span aria-hidden="true">·</span>
           <a href="https://lance6x5.github.io/">More apps</a>
+        </p>
+        <p className="footer-version">
+          Daystack <span className="version">v{APP_VERSION}</span> ·{' '}
+          <a href="https://github.com/lance6x5/habit-tracker/blob/main/CHANGELOG.md">Changelog</a>
+          <span className="visits" aria-live="polite" hidden={visits === null}>
+            {visits !== null ? ` · ${formatVisits(visits)}` : ''}
+          </span>
         </p>
       </footer>
     </>

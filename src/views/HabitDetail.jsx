@@ -12,6 +12,8 @@ import { downloadText } from '../lib/download.js';
 import Heatmap from '../components/Heatmap.jsx';
 import EntryDialog from '../components/EntryDialog.jsx';
 import { useToast } from '../components/Toast.jsx';
+import Icon from '../components/Icon.jsx';
+import { Sticker } from '../components/Stamps.jsx';
 
 const STATE_TEXT = {
   done: 'done',
@@ -54,8 +56,8 @@ export default function HabitDetail({ id, today }) {
   if (!habit) {
     return (
       <section>
-        <h1>Habit not found</h1>
-        <p><a href="#/habits">Back to habits</a></p>
+        <h1 className="tape tape-pink">Habit not found</h1>
+        <p>It may have been deleted. <a href="#/habits">Back to habits</a></p>
       </section>
     );
   }
@@ -87,11 +89,12 @@ export default function HabitDetail({ id, today }) {
 
   return (
     <section aria-labelledby="detail-h">
-      <p><a href="#/habits">← All habits</a></p>
+      <p className="back-link"><a href="#/habits"><Icon name="left" size={18} /> All habits</a></p>
       <div className="title-row">
-        <div>
+        <div className="detail-title">
+          <Sticker habit={habit} size="lg" />
+          <div>
           <h1 id="detail-h">
-            {habit.icon && <span aria-hidden="true">{habit.icon} </span>}
             {habit.name}
             {habit.archived && <span className="badge">Archived</span>}
           </h1>
@@ -99,15 +102,25 @@ export default function HabitDetail({ id, today }) {
             {describeTarget(habit)} · {describeSchedule(habit.schedule)}
             {habit.reminder && ` · reminder ${habit.reminder}`} · since {formatDate(stats.start)}
           </p>
+          </div>
         </div>
         <div className="btn-row">
-          <a className="btn" href={`#/edit/${habit.id}`}>Edit</a>
-          <button type="button" className="btn" onClick={exportICS}>📅 Add to calendar</button>
+          <a className="btn" href={`#/edit/${habit.id}`}><Icon name="pencil" size={18} /> Edit</a>
+          <button type="button" className="btn" onClick={exportICS}><Icon name="calendar" size={18} /> Add to calendar</button>
         </div>
       </div>
 
+      <div className="streak-row">
+        <div className="streak-pile" aria-hidden="true">
+          {Array.from({ length: Math.min(stats.current, 10) }, (_, i) => <span key={i} className={`slab slab-${i % 2 ? 'teal' : 'pink'}`} style={{ '--i': i }} />)}
+          {stats.current === 0 && <span className="slab slab-empty" />}
+        </div>
+        <p className="streak-big">
+          <span className="stack-num">{stats.current}</span>
+          <span className="stack-unit">{stats.unit === 'week' ? 'week' : 'day'}{stats.current === 1 ? '' : 's'} in a row: current streak</span>
+        </p>
+      </div>
       <dl className="stat-grid">
-        <div><dt>Current streak</dt><dd>{stats.current} <span className="small">{unit}</span></dd></div>
         <div><dt>Best streak</dt><dd>{stats.best} <span className="small">{unit}</span></dd></div>
         <div><dt>Freezes banked</dt><dd>{stats.freezes} <span className="small">({stats.freezesUsed} used)</span></dd></div>
         <div><dt>{stats.recentLabel}</dt><dd>{pct(stats.rateRecent)}</dd></div>
@@ -118,9 +131,9 @@ export default function HabitDetail({ id, today }) {
         Earn 1 freeze for every 7 {unit} in a row (bank up to 3). A banked freeze automatically covers a missed {stats.unit}, so your streak survives.
       </p>
 
-      <section aria-labelledby="hm-h" className="group panel">
+      <section aria-labelledby="hm-h" className="group panel panel-sheet">
         <div className="title-row">
-          <h2 id="hm-h">Year at a glance</h2>
+          <h2 id="hm-h" className="tape tape-teal">Year at a glance</h2>
           <label className="inline-fields">
             <span>Show</span>
             <select value={range} onChange={(e) => setRange(e.target.value)}>
@@ -146,7 +159,7 @@ export default function HabitDetail({ id, today }) {
           <h2 id="notes-h">Recent notes</h2>
           <ul className="notes">
             {notes.map(([d, e]) => (
-              <li key={d}><time dateTime={d}>{formatLongDate(d)}</time> — {e.note}</li>
+              <li key={d}><time dateTime={d}>{formatLongDate(d)}</time><span>{e.note}</span></li>
             ))}
           </ul>
         </section>

@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
+### Changed
+- New look: Daystack is now printed like a two-ink risograph zine. Fluorescent pink and teal inks on recycled off-white paper with a light grain, slightly out-of-register illustrations, taped-on headings and a deep blue-violet text ink where the two inks overlap. Dark mode prints the same inks on black paper. Headings use Darker Grotesque and the interface uses Epilogue, both stored with the app so nothing loads from the internet.
+- Every habit now has a round sticker with its initials (or the emoji or letters you choose in "Sticker"), and all icons are drawn for the app instead of emoji.
+- Today tiles are stickers that turn pink and get a teal stamp when done; counts and timers fill up with pink halftone ink as you go.
+- On phones the tabs moved to the bottom of the screen, within thumb reach.
+- The hint for exact amounts and notes now sits above the board, and the details button is a labelled pencil.
+- The weekly review uses the same stamped squares as the heatmaps instead of text symbols, with a key underneath.
+- First run shows the starter habits as a sheet of stickers with clearer copy; Habits opens starter ideas when the list is empty.
+- The footer is quieter and the app icons were redrawn in the new inks.
+
+### Added
+- A seven-day stamp strip on every Today tile shows how the last week went for that habit at a glance.
+- Stacked days: every day on which you finish all planned habits adds a slab to a growing stack beside the board, with your current and best run, and a "Day stacked" stamp lands when you finish today.
+- Keyboard shortcuts on Today: 1–9 log the matching habit, Y shows yesterday and T shows today (shown on the tiles on computers).
+- A short "How streaks and freezes work" note on Today.
+- Unit tests for stacked days, the shortcuts and stickers.
+
 ## [1.0.1] - 2026-12-02
 
 ### Security
@@ -31,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - LICENSE.md (PolyForm Noncommercial 1.0.0), Silverlight DevTech studio credit and "More apps" link in the footer, trademark note.
 - Unit tests for due logic, streak and freeze maths (including DST changes and time-zone shifts), completion rates, weekly review, gamification, `.ics`, backup/CSV, reminders, feedback URLs and the visit counter.
 
-[Unreleased]: https://github.com/lance6x5/habit-tracker/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/lance6x5/habit-tracker/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/lance6x5/habit-tracker/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/lance6x5/habit-tracker/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/lance6x5/habit-tracker/releases/tag/v1.0.0

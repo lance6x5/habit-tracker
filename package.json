@@ -1,7 +1,7 @@
 {
   "name": "habit-tracker",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.1.0",
   "license": "PolyForm-Noncommercial-1.0.0",
   "author": "Silverlight DevTech",
   "type": "module",

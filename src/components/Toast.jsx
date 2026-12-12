@@ -3,6 +3,7 @@
  * A toast may carry one action (e.g. "Undo").
  */
 import { createContext, useCallback, useContext, useRef, useState } from 'react';
+import Icon from './Icon.jsx';
 
 const ToastContext = createContext(() => {});
 
@@ -36,7 +37,7 @@ export function ToastProvider({ children }) {
               </button>
             )}
             <button type="button" className="toast-close" aria-label="Dismiss" onClick={() => setToast(null)}>
-              ×
+              <Icon name="close" size={18} />
             </button>
           </div>
         )}

@@ -22,8 +22,8 @@ export default defineConfig({
         name: 'Daystack — Habit & Streak Tracker',
         short_name: 'Daystack',
         description: 'Daystack: stack good days. One-tap habit logging with streaks, freeze days, year heatmaps and calendar reminders.',
-        theme_color: '#33265e',
-        background_color: '#f7f6fb',
+        theme_color: '#f2ede1',
+        background_color: '#f2ede1',
         display: 'standalone',
         start_url: BASE,
         scope: BASE,
@@ -36,7 +36,7 @@ export default defineConfig({
       },
       workbox: {
         // Cache the app shell for offline use.
-        globPatterns: ['**/*.{js,css,html,svg,png}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         navigateFallback: `${BASE}index.html`,
         // Never cache the anonymous visit counter (cross-origin, always live).
         runtimeCaching: [

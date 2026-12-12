@@ -8,6 +8,8 @@ import { orderedWeekdays, WEEKDAY_NAMES, WEEKDAYS } from '../lib/dates.js';
 import { validateHabitInput } from '../lib/habits.js';
 import ConfirmButton from '../components/ConfirmButton.jsx';
 import { useToast } from '../components/Toast.jsx';
+import Icon from '../components/Icon.jsx';
+import { Sticker } from '../components/Stamps.jsx';
 
 const KIND_LABELS = { check: 'Yes / no', count: 'Count (e.g. 8 glasses)', timed: 'Timed (minutes)' };
 
@@ -39,8 +41,8 @@ export default function HabitForm({ id }) {
   if (id && !existing) {
     return (
       <section>
-        <h1>Habit not found</h1>
-        <p><a href="#/habits">Back to habits</a></p>
+        <h1 className="tape tape-pink">Habit not found</h1>
+        <p>It may have been deleted. <a href="#/habits">Back to habits</a></p>
       </section>
     );
   }
@@ -74,7 +76,7 @@ export default function HabitForm({ id }) {
 
   return (
     <section aria-labelledby="form-h">
-      <h1 id="form-h">{existing ? `Edit “${existing.name}”` : 'New habit'}</h1>
+      <h1 id="form-h" className="tape tape-pink">{existing ? `Edit “${existing.name}”` : 'New habit'}</h1>
       <form className="form" onSubmit={submit} noValidate>
         <div className="field">
           <label htmlFor="h-name">Name</label>
@@ -84,8 +86,12 @@ export default function HabitForm({ id }) {
         </div>
 
         <div className="field">
-          <label htmlFor="h-icon">Icon (optional emoji)</label>
-          <input id="h-icon" className="input-short" value={f.icon} onChange={set('icon')} maxLength={8} placeholder="💧" autoComplete="off" />
+          <label htmlFor="h-icon">Sticker (optional)</label>
+          <div className="sticker-field">
+            <Sticker habit={{ id: existing?.id || f.name, name: f.name || '?', icon: f.icon }} />
+            <input id="h-icon" className="input-short" value={f.icon} onChange={set('icon')} maxLength={8} autoComplete="off" aria-describedby="h-icon-hint" />
+          </div>
+          <p id="h-icon-hint" className="hint">An emoji or up to two letters. Leave it empty to use the habit’s initials.</p>
         </div>
 
         <fieldset className="field">
@@ -126,7 +132,7 @@ export default function HabitForm({ id }) {
                 <label key={d} className="day-pick">
                   <input type="checkbox" checked={f.days.includes(d)} onChange={() => toggleDay(d)} aria-label={WEEKDAY_NAMES[d]}
                     aria-invalid={errors.schedule ? 'true' : undefined} />
-                  <span aria-hidden="true">{WEEKDAYS[d]}</span>
+                  <span aria-hidden="true"><Icon name="check" size={16} className="day-pick-check" />{WEEKDAYS[d]}</span>
                 </label>
               ))}
             </div>
@@ -151,14 +157,14 @@ export default function HabitForm({ id }) {
         </div>
 
         <div className="btn-row">
-          <button type="submit" className="btn btn-primary">{existing ? 'Save changes' : 'Add habit'}</button>
+          <button type="submit" className="btn btn-primary"><Icon name="check" size={18} /> {existing ? 'Save changes' : 'Add habit'}</button>
           <a className="btn" href={existing ? `#/habit/${existing.id}` : '#/'}>Cancel</a>
         </div>
       </form>
 
       {existing && (
         <section aria-labelledby="manage-h" className="group panel danger-zone">
-          <h2 id="manage-h">Archive or delete</h2>
+          <h2 id="manage-h" className="tape tape-teal">Archive or delete</h2>
           <p>Archiving hides the habit from Today but keeps its history. Deleting removes it and its whole history.</p>
           <div className="btn-row">
             <button type="button" className="btn" onClick={async () => {

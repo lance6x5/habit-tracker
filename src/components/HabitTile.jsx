@@ -1,11 +1,14 @@
 /**
- * Big one-tap tile for a habit on the Today board.
+ * Big one-tap sticker for a habit on the Today board.
  * - Tap / click / Enter: one-tap log (toggle, or +1 for counts).
  * - Long-press (~0.5 s) or right-click: open the detailed entry dialog.
- * - The "…" button next to it opens the same dialog (keyboard & screen readers).
+ * - The pencil button next to it opens the same dialog (keyboard & screen readers).
+ * - A number key (1–9, shown on the tile) logs it from the keyboard.
  */
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { describeProgress, isDoneOn, progressOn, targetOf, valueOn } from '../lib/habits.js';
+import Icon from './Icon.jsx';
+import { Sticker, WeekStrip } from './Stamps.jsx';
 
 const LONG_PRESS_MS = 500;
 const MOVE_TOLERANCE = 10;
@@ -15,12 +18,20 @@ function actionHint(habit, date) {
   return isDoneOn(habit, date) ? 'Tap to undo' : 'Tap to mark done';
 }
 
-export default function HabitTile({ habit, date, stats, onTap, onDetails }) {
+export default function HabitTile({ habit, date, today, stats, shortcut, onTap, onDetails }) {
   const timer = useRef(null);
   const suppressClick = useRef(false);
   const origin = useRef(null);
   const done = isDoneOn(habit, date);
   const progress = progressOn(habit, date);
+  // Stamp only when the habit becomes done while you watch, never on page load.
+  const prev = useRef({ date, done });
+  const [stampNow, setStampNow] = useState(false);
+  useEffect(() => {
+    const p = prev.current;
+    setStampNow(p.date === date && !p.done && done);
+    prev.current = { date, done };
+  }, [date, done]);
 
   const clear = () => {
     clearTimeout(timer.current);
@@ -54,14 +65,19 @@ export default function HabitTile({ habit, date, stats, onTap, onDetails }) {
   const streakUnit = stats.unit === 'week' ? 'week' : 'day';
   const weekly = habit.schedule.type === 'weekly';
   const hintId = `tile-hint-${habit.id}`;
+  const over = habit.kind !== 'check' && valueOn(habit, date) > targetOf(habit);
 
   return (
-    <li className={`tile${done ? ' tile-done' : ''}${progress > 0 && !done ? ' tile-partial' : ''}`} style={{ '--progress': progress }}>
+    <li
+      className={`tile${done ? ' tile-done' : ''}${progress > 0 && !done ? ' tile-partial' : ''}${stampNow ? ' tile-stamp-now' : ''}`}
+      style={{ '--progress': progress }}
+    >
       <button
         type="button"
         className="tile-main"
         aria-pressed={habit.kind === 'count' ? undefined : done}
         aria-describedby={hintId}
+        aria-keyshortcuts={shortcut ? String(shortcut) : undefined}
         onClick={onClick}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -70,31 +86,44 @@ export default function HabitTile({ habit, date, stats, onTap, onDetails }) {
         onPointerCancel={clear}
         onContextMenu={(e) => { e.preventDefault(); if (!suppressClick.current) openDetails(); }}
       >
-        <span className="tile-icon" aria-hidden="true">{habit.icon || (done ? '✓' : '○')}</span>
+        <span className="tile-ink" aria-hidden="true" />
+        <span className="tile-top">
+          <Sticker habit={habit} />
+          {shortcut && <kbd className="tile-key" aria-hidden="true">{shortcut}</kbd>}
+        </span>
         <span className="tile-name">{habit.name}</span>
         <span className="tile-progress">
-          {done && <span aria-hidden="true">✓ </span>}
           {describeProgress(habit, date)}
-          {habit.kind !== 'check' && valueOn(habit, date) > targetOf(habit) && ' — over goal!'}
+          {over && ' · over goal'}
+          {weekly && <span className="tile-week"> · {stats.thisWeek} of {habit.schedule.times} this week</span>}
         </span>
+        <WeekStrip habit={habit} date={date} today={today} stats={stats} />
         <span className="tile-meta">
-          {weekly && <span>{stats.thisWeek} / {habit.schedule.times} this week</span>}
-          {stats.current > 0 && (
-            <span>
-              <span aria-hidden="true">🔥</span> {stats.current}-{streakUnit} streak
-            </span>
-          )}
+          <span className={stats.current > 0 ? 'meta-on' : 'meta-off'}>
+            <Icon name="stack" size={16} />
+            {stats.current > 0 ? `${stats.current}-${streakUnit} streak` : 'No streak yet'}
+          </span>
           {stats.freezes > 0 && (
             <span>
-              <span aria-hidden="true">❄</span> {stats.freezes} freeze{stats.freezes === 1 ? '' : 's'}
+              <Icon name="freeze" size={16} />
+              {stats.freezes} freeze{stats.freezes === 1 ? '' : 's'}
             </span>
           )}
         </span>
-        <span className="tile-bar" aria-hidden="true"><span /></span>
-        <span id={hintId} className="visually-hidden">{actionHint(habit, date)}. Long-press for count and notes.</span>
+        {done && (
+          <span className="tile-stamp" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="64" height="64">
+              <g className="stamp-plate stamp-plate-a"><circle cx="32" cy="32" r="27" /><path d="m19 33 9 9 18-19" /></g>
+              <g className="stamp-plate stamp-plate-b"><circle cx="32" cy="32" r="27" /><path d="m19 33 9 9 18-19" /></g>
+            </svg>
+          </span>
+        )}
+        <span id={hintId} className="visually-hidden">
+          {actionHint(habit, date)}. Long-press for amount and notes.{shortcut ? ` Shortcut: ${shortcut}.` : ''}
+        </span>
       </button>
-      <button type="button" className="tile-more" onClick={onDetails} aria-label={`Log details or a note for ${habit.name}`}>
-        <span aria-hidden="true">⋯</span>
+      <button type="button" className="tile-more" onClick={onDetails} aria-label={`Amount or note for ${habit.name}`} title="Amount or note">
+        <Icon name="pencil" size={18} />
       </button>
     </li>
   );

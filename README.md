@@ -20,14 +20,15 @@ The #1 reason people quit habit trackers is forgetting to log, so in Daystack lo
 
 - **Three habit types:** yes/no ("Floss"), count ("8 glasses of water") and timed ("Read 20 min").
 - **Flexible schedules:** every day, specific weekdays (e.g. Mon/Wed/Fri), or *N times per week* on any days.
-- **One-tap Today board:** tap a tile to log it (counts go +1). **Long-press** (or the ⋯ button, or right-click) to enter an exact count/minutes and a note. Undo is always one tap away, and a **Yesterday** switch lets you catch up on a day you forgot.
+- **One-tap Today board:** tap a sticker to log it (counts go +1). **Long-press** (or the pencil button, or right-click) to enter an exact count/minutes and a note. Undo is always one tap away, and a **Yesterday** switch lets you catch up on a day you forgot. Each tile shows a seven-day stamp strip, and on a keyboard **1–9** log a habit while **Y**/**T** switch between yesterday and today.
+- **Stacked days:** every day you finish all planned habits adds a slab to your stack, with your current and best run.
 - **Streaks with freeze days:** earn 1 freeze for every 7 in a row (bank up to 3). A banked freeze automatically covers a missed day, so one slip doesn't wipe out a long streak. Also shows best streak, completion rate (last 30 days / 4 weeks and all time) and total check-ins.
 - **Year heatmaps** per habit and for all habits together. Click or press Enter on any past day to edit it.
 - **Weekly review:** per-habit "kept X of Y", a day-by-day strip and your strongest habit, for this week or any past week.
 - **Light gamification (optional):** XP, levels and badges. One switch in Settings turns it all off.
 - **Reminders:** per-habit reminder time with browser notifications (with honest caveats, below) and a reliable **calendar (.ics) export with RRULE** per habit.
 - **Your data:** JSON export/import, CSV export (one row per logged day), and "Reset all data" with confirmation.
-- Installable **PWA** that works offline, with an **Install app** button when your browser supports it; light & dark mode; keyboard and screen-reader friendly.
+- Installable **PWA** that works offline, with an **Install app** button when your browser supports it; light & dark mode (a two-ink risograph look, with self-hosted Darker Grotesque and Epilogue fonts); keyboard and screen-reader friendly.
 
 ## How streaks are counted
 
@@ -41,7 +42,7 @@ The #1 reason people quit habit trackers is forgetting to log, so in Daystack lo
 
 - Each heatmap is an ARIA grid with a single tab stop. **Arrow keys** move by day (up/down) and week (left/right), **Home/End** jump to the first/last day, **PageUp/PageDown** move four weeks, and **Enter/Space** opens the day for editing.
 - Every day has a full text label (e.g. "Tue, Nov 24, 2026: 6 of 8 glasses, partly done. Note: …"), and the same text appears under the grid on hover or focus.
-- **Not colour-only:** progress is shown as fill height (empty, partly filled, full), missed days are outlined empty squares, freeze days are striped, unplanned days are dotted and today has a ring. A text legend explains each mark. The weekly review uses symbols (✓ ◐ ✕ ❄) plus hidden text.
+- **Not colour-only:** progress is shown as fill height (empty, partly filled, full), missed days are outlined empty squares, freeze days are striped, unplanned days are dotted and today has a ring. A text legend explains each mark. The weekly review uses the same stamped squares, a key, and hidden text for screen readers.
 
 ## About reminders (please read)
 
@@ -113,7 +114,8 @@ src/
   install.js/.css        "Install app" button
   lib/dates.js           Local calendar-day maths (DST- and time-zone-safe)
   lib/habits.js          Habit model: due logic, one-tap logging, validation, starters
-  lib/streaks.js         Streaks, freeze days, completion rates, heatmap states, weekly review
+  lib/streaks.js         Streaks, freeze days, stacked days, completion rates, heatmap states, weekly review
+  lib/shortcuts.js       Today keyboard shortcuts
   lib/gamify.js          Optional XP, levels and badges
   lib/ics.js             iCalendar export with RRULE
   lib/backup.js          JSON export/import + validation, CSV export
@@ -124,6 +126,7 @@ src/
   lib/visits.js          Anonymous visit counter (Abacus), once per session
   views/, components/    UI (Today tiles, entry dialog, accessible heatmap, review, stats, settings)
 public/logo.svg, icon*   Logo, favicon and PWA icons
+public/fonts/            Self-hosted fonts (see THIRD-PARTY-NOTICES.md)
 public/reminder-sw.js    Service-worker handlers (periodic reminder check, notification click)
 tests/                   Vitest unit tests
 .github/ISSUE_TEMPLATE/  Bug report and feature request issue forms
@@ -141,7 +144,7 @@ Copyright © 2026 Silverlight DevTech. Daystack is **source-available**, not OSI
 - **Commercial use needs a separate license:** selling it, hosting it as a paid service, or using it inside a business product requires a commercial license from Silverlight DevTech. To ask, open a [GitHub issue](https://github.com/lance6x5/habit-tracker/issues) on this repo.
 - **Redistribution:** anyone redistributing the code must keep [LICENSE.md](LICENSE.md), including its `Required Notice` line.
 
-Third-party dependencies keep their own licenses.
+Third-party dependencies and the bundled fonts keep their own licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Trademarks
 

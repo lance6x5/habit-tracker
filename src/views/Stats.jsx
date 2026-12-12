@@ -10,6 +10,8 @@ import { computeStats, overallDay, startDay } from '../lib/streaks.js';
 import { computeProgress } from '../lib/gamify.js';
 import Heatmap from '../components/Heatmap.jsx';
 import { pct } from './HabitDetail.jsx';
+import Icon from '../components/Icon.jsx';
+import { Sticker } from '../components/Stamps.jsx';
 
 const OVERALL_LEGEND = [
   { state: 'missed', fill: 0, text: 'None done' },
@@ -38,8 +40,8 @@ export default function Stats({ today }) {
   if (habits.length === 0) {
     return (
       <section>
-        <h1>Stats</h1>
-        <p className="empty">Add a habit on <a href="#/">Today</a> to start building your stack.</p>
+        <h1 className="tape tape-pink">Stats</h1>
+        <p className="empty">Your year of stamped days will show here. Add a habit on <a href="#/">Today</a> to start.</p>
       </section>
     );
   }
@@ -50,11 +52,11 @@ export default function Stats({ today }) {
 
   return (
     <section aria-labelledby="stats-h">
-      <h1 id="stats-h">Stats</h1>
+      <h1 id="stats-h" className="tape tape-pink">Stats</h1>
 
       {progress && (
-        <section aria-labelledby="lvl-h" className="group panel">
-          <h2 id="lvl-h">Level {progress.level}</h2>
+        <section aria-labelledby="lvl-h" className="group panel panel-sheet">
+          <h2 id="lvl-h" className="tape tape-teal">Level {progress.level}</h2>
           <p>
             <strong>{progress.xp} XP</strong> · {progress.next - progress.xp} XP to level {progress.level + 1}
             <span className="muted small"> (10 XP per check-in, 50 XP per 7-in-a-row milestone)</span>
@@ -64,7 +66,7 @@ export default function Stats({ today }) {
           <ul className="badges">
             {progress.badges.map((b) => (
               <li key={b.id} className={b.earned ? 'badge-earned' : 'badge-locked'}>
-                <span className="badge-icon" aria-hidden="true">{b.earned ? b.icon : '🔒'}</span>
+                <span className="badge-icon" aria-hidden="true"><Icon name={b.earned ? b.icon : 'lock'} size={26} /></span>
                 <span>
                   <strong>{b.name}</strong>
                   <span className="visually-hidden">{b.earned ? ' (earned)' : ' (not earned yet)'}</span>
@@ -77,9 +79,9 @@ export default function Stats({ today }) {
         </section>
       )}
 
-      <section aria-labelledby="all-hm-h" className="group panel">
+      <section aria-labelledby="all-hm-h" className="group panel panel-sheet">
         <div className="title-row">
-          <h2 id="all-hm-h">All habits</h2>
+          <h2 id="all-hm-h" className="tape tape-teal">All habits</h2>
           <label className="inline-fields">
             <span>Show</span>
             <select value={range} onChange={(e) => setRange(e.target.value)}>
@@ -101,7 +103,7 @@ export default function Stats({ today }) {
       </section>
 
       <section aria-labelledby="per-h" className="group">
-        <h2 id="per-h">Streaks</h2>
+        <h2 id="per-h" className="tape tape-teal">Streaks</h2>
         <div className="table-wrap">
           <table className="stats-table">
             <thead>
@@ -120,7 +122,7 @@ export default function Stats({ today }) {
                 const u = s.unit === 'week' ? 'wk' : 'd';
                 return (
                   <tr key={h.id}>
-                    <th scope="row"><a href={`#/habit/${h.id}`}>{h.icon && <span aria-hidden="true">{h.icon} </span>}{h.name}</a></th>
+                    <th scope="row"><a href={`#/habit/${h.id}`} className="row-habit"><Sticker habit={h} size="xs" />{h.name}</a></th>
                     <td>{s.current} {u}</td>
                     <td>{s.best} {u}</td>
                     <td>{s.freezes}</td>

@@ -3,7 +3,7 @@
  *
  * A habit:
  * {
- *   id, name, icon,                 // icon is an optional emoji
+ *   id, name, icon,                 // icon: optional sticker text (an emoji or up to 2 letters)
  *   kind: 'check' | 'count' | 'timed',
  *   target,                         // 1 for check, N for count, minutes for timed
  *   unit,                           // e.g. "glasses" (count only)
@@ -176,15 +176,36 @@ export function applyEdits(habit, value) {
 
 /** Starter ideas for one-tap setup. */
 export const STARTERS = [
-  { name: 'Drink water', icon: '💧', kind: 'count', target: 8, unit: 'glasses', schedule: { type: 'daily' } },
-  { name: 'Read', icon: '📖', kind: 'timed', target: 20, schedule: { type: 'daily' } },
-  { name: 'Walk outside', icon: '🚶', kind: 'check', schedule: { type: 'daily' } },
-  { name: 'Meditate', icon: '🧘', kind: 'timed', target: 10, schedule: { type: 'daily' } },
-  { name: 'Work out', icon: '💪', kind: 'check', schedule: { type: 'weekly', times: 3 } },
-  { name: 'Stretch', icon: '🤸', kind: 'check', schedule: { type: 'weekdays', days: [1, 2, 3, 4, 5] } },
-  { name: 'Floss', icon: '🦷', kind: 'check', schedule: { type: 'daily' } },
-  { name: 'Practice music', icon: '🎸', kind: 'timed', target: 15, schedule: { type: 'weekdays', days: [1, 3, 5] } }
+  { name: 'Drink water', icon: '', kind: 'count', target: 8, unit: 'glasses', schedule: { type: 'daily' } },
+  { name: 'Read', icon: '', kind: 'timed', target: 20, schedule: { type: 'daily' } },
+  { name: 'Walk outside', icon: '', kind: 'check', schedule: { type: 'daily' } },
+  { name: 'Meditate', icon: '', kind: 'timed', target: 10, schedule: { type: 'daily' } },
+  { name: 'Work out', icon: '', kind: 'check', schedule: { type: 'weekly', times: 3 } },
+  { name: 'Stretch', icon: '', kind: 'check', schedule: { type: 'weekdays', days: [1, 2, 3, 4, 5] } },
+  { name: 'Floss', icon: '', kind: 'check', schedule: { type: 'daily' } },
+  { name: 'Practice music', icon: '', kind: 'timed', target: 15, schedule: { type: 'weekdays', days: [1, 3, 5] } }
 ];
+
+/**
+ * Text printed on a habit's sticker: its own icon (an emoji or letters the
+ * user chose), else the initials of the first two words of its name.
+ */
+export function stickerText(habit) {
+  const icon = String(habit?.icon || '').trim();
+  if (icon) return icon;
+  const words = String(habit?.name || '').trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return '?';
+  const first = [...words[0]][0];
+  const second = words.length > 1 ? [...words[1]][0] : '';
+  return (first + second).toUpperCase();
+}
+
+/** Which riso ink a habit's sticker is printed in: stable per habit id. */
+export function stickerInk(habit) {
+  let n = 0;
+  for (const ch of String(habit?.id || habit?.name || '')) n = (n * 31 + ch.codePointAt(0)) >>> 0;
+  return n % 2 === 0 ? 'pink' : 'teal';
+}
 
 /** Active (non-archived) habits in display order. */
 export function activeHabits(habits) {

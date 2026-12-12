@@ -13,6 +13,7 @@ import {
 } from '../lib/notify.js';
 import ConfirmButton from '../components/ConfirmButton.jsx';
 import { useToast } from '../components/Toast.jsx';
+import Icon from '../components/Icon.jsx';
 
 const PERMISSION_TEXT = {
   granted: 'Notifications are on.',
@@ -77,10 +78,10 @@ export default function Settings({ today }) {
 
   return (
     <>
-      <h1>Settings</h1>
+      <h1 className="tape tape-pink">Settings</h1>
 
       <section aria-labelledby="pref-h" className="group panel">
-        <h2 id="pref-h">Preferences</h2>
+        <h2 id="pref-h" className="tape tape-teal">Preferences</h2>
         <div className="field">
           <label htmlFor="week-start">Week starts on</label>
           <select id="week-start" className="input-mid" value={weekStart} onChange={(e) => store.setSettings({ weekStart: Number(e.target.value) })}>
@@ -96,7 +97,7 @@ export default function Settings({ today }) {
       </section>
 
       <section aria-labelledby="rem-h" className="group panel">
-        <h2 id="rem-h">Reminders</h2>
+        <h2 id="rem-h" className="tape tape-teal">Reminders</h2>
         <p role="status">{PERMISSION_TEXT[perm]}</p>
         <div className="callout">
           <p><strong>How reminders work (honestly):</strong></p>
@@ -118,7 +119,7 @@ export default function Settings({ today }) {
         </div>
         <p className="hint">{withReminder} of {active.length} habit{active.length === 1 ? '' : 's'} have a reminder time.</p>
         {notificationsSupported() && perm === 'default' && !explained && (
-          <button type="button" className="btn btn-primary" onClick={() => setExplained(true)}>Turn on notifications…</button>
+          <button type="button" className="btn btn-primary" onClick={() => setExplained(true)}><Icon name="bell" size={18} /> Turn on notifications…</button>
         )}
         {explained && (
           <div className="confirm">
@@ -135,22 +136,22 @@ export default function Settings({ today }) {
       </section>
 
       <section aria-labelledby="cal-h" className="group panel">
-        <h2 id="cal-h">Calendar</h2>
+        <h2 id="cal-h" className="tape tape-teal">Calendar</h2>
         <p>
           Download every active habit as a repeating calendar event (.ics with RRULE). Habits with a reminder time get an event and alert
           at that time; others get an all-day event with a 9:00 alert. Import the file into Google Calendar, Apple Calendar or Outlook.
         </p>
         <p className="hint">Times are “floating” local times, so 07:30 stays 07:30 when you travel. Re-export after changing schedules.</p>
-        <button type="button" className="btn" onClick={exportAllICS} disabled={active.length === 0}>📅 Export all to calendar</button>
+        <button type="button" className="btn" onClick={exportAllICS} disabled={active.length === 0}><Icon name="calendar" size={18} /> Export all to calendar</button>
       </section>
 
       <section aria-labelledby="bk-h" className="group panel">
-        <h2 id="bk-h">Backup &amp; restore</h2>
+        <h2 id="bk-h" className="tape tape-teal">Backup &amp; restore</h2>
         <p>Your habits live only in this browser. Export a JSON backup to keep them safe or move them to another device.</p>
         <div className="btn-row">
-          <button type="button" className="btn" onClick={exportJSON}>Export JSON</button>
-          <button type="button" className="btn" onClick={() => fileRef.current?.click()}>Import JSON…</button>
-          <button type="button" className="btn" onClick={exportCSV} disabled={store.habits.length === 0}>Export CSV</button>
+          <button type="button" className="btn" onClick={exportJSON}><Icon name="download" size={18} /> Export JSON</button>
+          <button type="button" className="btn" onClick={() => fileRef.current?.click()}><Icon name="upload" size={18} /> Import JSON…</button>
+          <button type="button" className="btn" onClick={exportCSV} disabled={store.habits.length === 0}><Icon name="download" size={18} /> Export CSV</button>
           <input ref={fileRef} type="file" accept="application/json,.json" className="visually-hidden" onChange={importJSON}
             aria-label="Choose a backup file to import" tabIndex={-1} />
         </div>
@@ -159,7 +160,7 @@ export default function Settings({ today }) {
       </section>
 
       <section aria-labelledby="rs-h" className="group panel danger-zone">
-        <h2 id="rs-h">Reset</h2>
+        <h2 id="rs-h" className="tape tape-teal">Reset</h2>
         <p>Permanently delete all habits, history and settings from this browser.</p>
         <ConfirmButton
           label="Reset all data"

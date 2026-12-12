@@ -7,6 +7,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { formatLongDate } from '../lib/dates.js';
 import { MAX_VALUE, targetOf, valueOn, entryOn } from '../lib/habits.js';
+import Icon from './Icon.jsx';
+import { Sticker } from './Stamps.jsx';
 
 export default function EntryDialog({ habit, date, onSave, onClose }) {
   const ref = useRef(null);
@@ -33,11 +35,13 @@ export default function EntryDialog({ habit, date, onSave, onClose }) {
   return (
     <dialog ref={ref} className="dialog" aria-labelledby={titleId} onClose={onClose} onCancel={onClose}>
       <form method="dialog" onSubmit={save}>
-        <h2 id={titleId}>
-          {habit.icon && <span aria-hidden="true">{habit.icon} </span>}
-          {habit.name}
-        </h2>
-        <p className="muted">{formatLongDate(date)}</p>
+        <div className="dialog-head">
+          <Sticker habit={habit} />
+          <div>
+            <h2 id={titleId}>{habit.name}</h2>
+            <p className="muted">{formatLongDate(date)}</p>
+          </div>
+        </div>
 
         {habit.kind === 'check' ? (
           <label className="check-row">
@@ -47,10 +51,10 @@ export default function EntryDialog({ habit, date, onSave, onClose }) {
         ) : (
           <div className="field">
             <label htmlFor="entry-value">
-              {habit.kind === 'timed' ? 'Minutes' : `Count${habit.unit ? ` (${habit.unit})` : ''}`} — goal {target}
+              {habit.kind === 'timed' ? 'Minutes' : `Count${habit.unit ? ` (${habit.unit})` : ''}`}, goal {target}
             </label>
             <div className="stepper">
-              <button type="button" className="btn" onClick={() => setValue((v) => clamp(v - 1))} aria-label={`One fewer ${unit}`}>−</button>
+              <button type="button" className="btn" onClick={() => setValue((v) => clamp(v - 1))} aria-label={`One fewer ${unit}`}><Icon name="minus" size={20} /></button>
               <input
                 id="entry-value"
                 type="number"
@@ -60,7 +64,7 @@ export default function EntryDialog({ habit, date, onSave, onClose }) {
                 value={value}
                 onChange={(e) => setValue(e.target.value === '' ? '' : clamp(e.target.value))}
               />
-              <button type="button" className="btn" onClick={() => setValue((v) => clamp(Number(v) + 1))} aria-label={`One more ${unit}`}>+</button>
+              <button type="button" className="btn" onClick={() => setValue((v) => clamp(Number(v) + 1))} aria-label={`One more ${unit}`}><Icon name="plus" size={20} /></button>
               <button type="button" className="btn btn-small" onClick={() => setValue(target)}>Set to goal</button>
             </div>
           </div>

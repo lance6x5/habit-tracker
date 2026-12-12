@@ -5,25 +5,27 @@ import { useHabits } from '../hooks.js';
 import { activeHabits, describeSchedule, describeTarget } from '../lib/habits.js';
 import { computeStats } from '../lib/streaks.js';
 import StarterList from '../components/StarterList.jsx';
+import Icon from '../components/Icon.jsx';
+import { Sticker } from '../components/Stamps.jsx';
 
 function Row({ habit, stats, index, count, onMove }) {
   return (
     <li className="habit-row">
+      <Sticker habit={habit} size="sm" />
       <div className="habit-row-main">
-        <a href={`#/habit/${habit.id}`} className="habit-row-name">
-          {habit.icon && <span aria-hidden="true">{habit.icon} </span>}
-          {habit.name}
-        </a>
-        <span className="muted small">
-          {describeTarget(habit)} · {describeSchedule(habit.schedule)}
-          {habit.reminder && ` · ⏰ ${habit.reminder}`}
-          {stats && stats.current > 0 && ` · 🔥 ${stats.current}`}
+        <a href={`#/habit/${habit.id}`} className="habit-row-name">{habit.name}</a>
+        <span className="habit-row-meta muted small">
+          <span>{describeTarget(habit)} · {describeSchedule(habit.schedule)}</span>
+          {habit.reminder && <span><Icon name="clock" size={15} /> <span className="visually-hidden">Reminder </span>{habit.reminder}</span>}
+          {stats && stats.current > 0 && (
+            <span><Icon name="stack" size={15} /> {stats.current}-{stats.unit === 'week' ? 'week' : 'day'} streak</span>
+          )}
         </span>
       </div>
       {onMove && (
         <div className="btn-row tight">
-          <button type="button" className="btn btn-small" disabled={index === 0} onClick={() => onMove(habit.id, -1)} aria-label={`Move ${habit.name} up`}>↑</button>
-          <button type="button" className="btn btn-small" disabled={index === count - 1} onClick={() => onMove(habit.id, 1)} aria-label={`Move ${habit.name} down`}>↓</button>
+          <button type="button" className="btn btn-small" disabled={index === 0} onClick={() => onMove(habit.id, -1)} aria-label={`Move ${habit.name} up`}><Icon name="up" size={18} /></button>
+          <button type="button" className="btn btn-small" disabled={index === count - 1} onClick={() => onMove(habit.id, 1)} aria-label={`Move ${habit.name} down`}><Icon name="down" size={18} /></button>
         </div>
       )}
     </li>
@@ -39,11 +41,11 @@ export default function Habits({ today }) {
   return (
     <section aria-labelledby="habits-h">
       <div className="title-row">
-        <h1 id="habits-h">Habits <span className="count">({active.length})</span></h1>
-        <a className="btn btn-primary" href="#/new">+ New habit</a>
+        <h1 id="habits-h" className="tape tape-pink">Habits <span className="count">({active.length})</span></h1>
+        <a className="btn btn-primary" href="#/new"><Icon name="plus" size={18} /> New habit</a>
       </div>
       {active.length === 0 ? (
-        <p className="empty">No habits yet. <a href="#/new">Create one</a> or pick a starter on <a href="#/">Today</a>.</p>
+        <p className="empty">No habits yet. <a href="#/new">Make one</a> or pick a starter below.</p>
       ) : (
         <ul className="habit-list">
           {active.map((h, i) => (
@@ -51,7 +53,7 @@ export default function Habits({ today }) {
           ))}
         </ul>
       )}
-      <details className="group">
+      <details className="group fold" open={active.length === 0}>
         <summary>Starter ideas</summary>
         <StarterList />
       </details>
